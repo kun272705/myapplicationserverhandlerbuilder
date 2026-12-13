@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-for src in src/int/*Interceptor.java; do
+for src in src/int/My*Interceptor.java; do
 
 	if [[ -f "${src}" ]]; then
 
@@ -64,9 +64,9 @@ for src in src/pub.*/; do
 
 		mkdir -p "${dst%/*}/"
 
-		if [[ -f "${src%/*}/Handler.java" ]]; then
+		if [[ -f "${src%/*}/MyHandler.java" ]]; then
 
-			javac "${src%/*}/Handler.java" -cp "dst/lib/*" -d "${dst%/*}/"
+			javac "${src%/*}/MyHandler.java" -cp "dst/lib/*" -d "${dst%/*}/"
 
 		fi
 
@@ -119,9 +119,9 @@ for src in src/pub.*/; do
 
 		fi
 
-		if [[ -f "${src%/*}/Handler.java" ]]; then
+		if [[ -f "${src%/*}/MyHandler.java" ]]; then
 
-			args=(-C "${dst%/*}/" Handler.class)
+			args=(-C "${dst%/*}/" MyHandler.class)
 
 			if [[ -d "${src%/*}/resources/" ]]; then
 
@@ -137,7 +137,7 @@ for src in src/pub.*/; do
 
 			jar cf "${dst}.jar" "${args[@]}"
 
-			rm "${dst%/*}/Handler.class"
+			rm "${dst%/*}/MyHandler.class"
 
 			rm -f "${dst}.html"
 
