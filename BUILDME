@@ -121,7 +121,7 @@ for src in src/pub.*/; do
 
 		if [[ -f "${src%/*}/MyHandler.java" ]]; then
 
-			args=(-C "${dst%/*}/" MyHandler.class)
+			args=(-C "${dst%/*}/" *.class)
 
 			if [[ -d "${src%/*}/resources/" ]]; then
 
@@ -137,7 +137,7 @@ for src in src/pub.*/; do
 
 			jar cf "${dst}.jar" "${args[@]}"
 
-			rm "${dst%/*}/MyHandler.class"
+			rm "${dst%/*}/*.class"
 
 			rm -f "${dst}.html"
 
