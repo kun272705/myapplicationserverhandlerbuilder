@@ -2,20 +2,6 @@
 
 set -euo pipefail
 
-for src in src/int/My*Interceptor.java; do
-
-	if [[ -f "${src}" ]]; then
-
-		printf "Building ${src}\n"
-
-		mkdir -p dst/int/
-
-		javac "${src}" -cp "dst/lib/*" -d dst/int/
-
-	fi
-
-done
-
 for src in src/pub/*.*; do
 
 	if [[ -f "${src}" ]]; then
