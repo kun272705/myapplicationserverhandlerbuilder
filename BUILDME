@@ -50,9 +50,9 @@ for src in src/pub.*/; do
 
 		mkdir -p "${dst%/*}/"
 
-		if [[ -f "${src%/*}/MyHandler.java" ]]; then
+		if [[ -f "${src%/*}/MyChannelHandler.java" ]]; then
 
-			javac "${src%/*}/MyHandler.java" -cp "dst/lib/*" -d "${dst%/*}/"
+			javac "${src%/*}/MyChannelHandler.java" -cp "dst/lib/*" -d "${dst%/*}/"
 
 		fi
 
@@ -105,7 +105,7 @@ for src in src/pub.*/; do
 
 		fi
 
-		if [[ -f "${src%/*}/MyHandler.java" ]]; then
+		if [[ -f "${src%/*}/MyChannelHandler.java" ]]; then
 
 			args=($(find "${dst%/*}/" -type f -name '*.class' -printf "-C ${dst%/*}/ %f\n"))
 
