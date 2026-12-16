@@ -54,7 +54,7 @@ for src in src/pub.*/; do
 
 		if [[ -f "${src%/*}/MyChannelHandler.java" ]]; then
 
-			javac "${src%/*}/MyChannelHandler.java" -cp "dst/lib/*" -d "${dst%/*}/"
+			javac "${src%/*}/MyChannelHandler.java" -cp "dst/lib/*" -d "${dst%/*}/" -Xlint
 
 		fi
 
