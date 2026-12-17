@@ -37,97 +37,99 @@ done
 
 for src in src/pub.*/; do
 
-	if [[ -d "${src}" && ! "${src}" =~ ^src/pub.lib.*/$ ]]; then
+	if [[ ! -d "${src}" || "${src}" =~ ^src/pub.lib.*/$ ]]; then
 
-		printf "Building ${src}\n"
+		continue
 
-		tmp="${src%\/}"
+	fi
 
-		src="${src}${tmp##*.}"
+	printf "Building ${src}\n"
 
-		dst="${tmp/src/dst}"
-		dst="${dst//./\/}"
+	tmp="${src%\/}"
 
-		mkdir -p "${dst%/*}/"
+	src="${src}${tmp##*.}"
 
-		if [[ -f "${src%/*}/MyChannelHandler.java" ]]; then
+	dst="${tmp/src/dst}"
+	dst="${dst//./\/}"
 
-			javac "${src%/*}/MyChannelHandler.java" -cp "dst/lib/*" -d "${dst%/*}/" -Xlint
+	mkdir -p "${dst%/*}/"
 
-		fi
+	if [[ -f "${src%/*}/MyChannelHandler.java" ]]; then
 
-		if [[ -f "${src}.js" ]]; then
+		javac "${src%/*}/MyChannelHandler.java" -cp "dst/lib/*" -d "${dst%/*}/" -Xlint
 
-			npx rolldown "${src}.js" -o "${dst}.combined.js" -f iife
+	fi
 
-			npx swc "${dst}.combined.js" -o "${dst}.transpiled.js"
+	if [[ -f "${src}.js" ]]; then
 
-			if [[ "${MODE:-development}" == production ]]; then
+		npx rolldown "${src}.js" -o "${dst}.combined.js" -f iife
 
-				npx terser "${dst}.transpiled.js" -m -c -o "${dst}.js"
+		npx swc "${dst}.combined.js" -o "${dst}.transpiled.js"
 
-			else
+		if [[ "${MODE:-development}" == production ]]; then
 
-				mv "${dst}.transpiled.js" "${dst}.js"
+			npx terser "${dst}.transpiled.js" -m -c -o "${dst}.js"
 
-			fi
+		else
 
-			rm "${dst}.combined.js"
-			rm -f "${dst}.transpiled.js"
-
-		fi
-
-		if [[ -f "${src}.html" ]]; then
-
-			if [[ "${MODE:-development}" == production ]]; then
-
-				npx ejs "${src}.html" -o "${dst}.html" -w
-
-			else
-
-				npx ejs "${src}.html" -o "${dst}.html"
-
-			fi
+			mv "${dst}.transpiled.js" "${dst}.js"
 
 		fi
 
-		if [[ -f "${src}.css" ]]; then
+		rm "${dst}.combined.js"
+		rm -f "${dst}.transpiled.js"
 
-			if [[ "${MODE:-development}" == production ]]; then
+	fi
 
-				npx lightningcss "${src}.css" -o "${dst}.css" --bundle --browserslist --minify
+	if [[ -f "${src}.html" ]]; then
 
-			else
+		if [[ "${MODE:-development}" == production ]]; then
 
-				npx lightningcss "${src}.css" -o "${dst}.css" --bundle --browserslist
+			npx ejs "${src}.html" -o "${dst}.html" -w
 
-			fi
+		else
+
+			npx ejs "${src}.html" -o "${dst}.html"
+
+		fi
+
+	fi
+
+	if [[ -f "${src}.css" ]]; then
+
+		if [[ "${MODE:-development}" == production ]]; then
+
+			npx lightningcss "${src}.css" -o "${dst}.css" --bundle --browserslist --minify
+
+		else
+
+			npx lightningcss "${src}.css" -o "${dst}.css" --bundle --browserslist
 
 		fi
 
-		if [[ -f "${src%/*}/MyChannelHandler.java" ]]; then
+	fi
 
-			args=($(find "${dst%/*}/" -type f -name '*.class' -printf "-C ${dst%/*}/ %f\n"))
+	if [[ -f "${src%/*}/MyChannelHandler.java" ]]; then
 
-			if [[ -d "${src%/*}/resources/" ]]; then
+		args=($(find "${dst%/*}/" -type f -name '*.class' -printf "-C ${dst%/*}/ %f\n"))
 
-				args+=(-C "${src%/*}/" resources/)
+		if [[ -d "${src%/*}/resources/" ]]; then
 
-			fi
-
-			if [[ -f "${dst}.html" ]]; then
-
-				args+=(-C "${dst%/*}/" "${dst##*/}.html")
-
-			fi
-
-			jar cf "${dst}.jar" "${args[@]}"
-
-			find "${dst%/*}/" -type f -name '*.class' -delete
-
-			rm -f "${dst}.html"
+			args+=(-C "${src%/*}/" resources/)
 
 		fi
+
+		if [[ -f "${dst}.html" ]]; then
+
+			args+=(-C "${dst%/*}/" "${dst##*/}.html")
+
+		fi
+
+		jar cf "${dst}.jar" "${args[@]}"
+
+		find "${dst%/*}/" -type f -name '*.class' -delete
+
+		rm -f "${dst}.html"
 
 	fi
 
