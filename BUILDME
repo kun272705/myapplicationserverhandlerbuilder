@@ -2,6 +2,12 @@
 
 set -euo pipefail
 
+if [[ "${MODE:=development}" != production ]]; then
+
+	MODE=development
+
+fi
+
 rm -rf dst/pub/
 
 for src in src/pub/*.*; do
@@ -64,7 +70,7 @@ for src in src/pub.*/; do
 
 			npx swc "${dst}.combined.js" -o "${dst}.transpiled.js"
 
-			if [[ "${MODE:-development}" == production ]]; then
+			if [[ "$MODE" == production ]]; then
 
 				npx terser "${dst}.transpiled.js" -m -c -o "${dst}.js"
 
@@ -81,7 +87,7 @@ for src in src/pub.*/; do
 
 		if [[ -f "${src}.html" ]]; then
 
-			if [[ "${MODE:-development}" == production ]]; then
+			if [[ "$MODE" == production ]]; then
 
 				npx ejs "${src}.html" -o "${dst}.html" -w
 
@@ -95,7 +101,7 @@ for src in src/pub.*/; do
 
 		if [[ -f "${src}.css" ]]; then
 
-			if [[ "${MODE:-development}" == production ]]; then
+			if [[ "$MODE" == production ]]; then
 
 				npx lightningcss "${src}.css" -o "${dst}.css" --bundle --browserslist --minify
 
