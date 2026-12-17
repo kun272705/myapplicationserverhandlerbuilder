@@ -3,15 +3,15 @@
   "version": "1.0.1",
   "devDependencies": {
     "@swc/cli": "^0.8.1",
-    "@swc/core": "^1.16.30",
+    "@swc/core": "^1.16.31",
     "ejs": "^7.0.2",
     "lightningcss": "^1.33.0",
     "lightningcss-cli": "^1.33.0",
-    "rolldown": "^1.5.0",
+    "rolldown": "^1.5.1",
     "terser": "^5.51.2"
   },
   "allowScripts": {
-    "@swc/core@1.16.30": true,
+    "@swc/core@1.16.31": true,
     "lightningcss-cli@1.33.0": true
   }
 }
