@@ -2,7 +2,7 @@
   "name": "myoriginserverhandlerbuilder",
   "version": "1.0.1",
   "devDependencies": {
-    "@swc/cli": "^0.8.1",
+    "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.31",
     "ejs": "^7.0.2",
     "lightningcss": "^1.33.0",
