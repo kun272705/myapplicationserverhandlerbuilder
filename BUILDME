@@ -72,7 +72,7 @@ for src in src/pub.*/; do
 
 			fi
 
-			rm "${dst}.combined.js"
+			rm -f "${dst}.combined.js"
 			rm -f "${dst}.transpiled.js"
 
 		fi
